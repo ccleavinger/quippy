@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quippy Player</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Quippy</h1>
+        
+        <div id="join-form">
+            <form hx-post="/join" hx-target="#join-form" hx-swap="innerHTML">
+                <label for="name">Enter your name:</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required autofocus>
+                <button type="submit">Join Game</button>
+            </form>
+        </div>
+        
+        <div id="host-controls" hx-get="/host-controls" hx-trigger="every 3s" hx-swap="innerHTML">
+        </div>
+    </div>
+</body>
+</html>

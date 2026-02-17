@@ -1,0 +1,207 @@
+/* static/style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #ffd700;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+input[type="text"] {
+    padding: 15px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.5);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #333;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.vote-btn {
+    margin: 10px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: left;
+    padding: 20px;
+    white-space: normal;
+    word-wrap: break-word;
+    min-height: 80px;
+}
+
+.vote-btn:hover {
+    background: linear-gradient(135deg, #7c8ef5 0%, #8a5ab8 100%);
+}
+
+p {
+    font-size: 1.1em;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.player-id {
+    font-size: 0.9em;
+    opacity: 0.7;
+    margin-top: 20px;
+}
+
+#player-info {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+strong {
+    color: #ffd700;
+    display: block;
+    margin: 20px 0;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+/* Host controls */
+.host-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    font-size: 1.3em;
+    padding: 20px 40px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.start-btn:hover {
+    background: linear-gradient(135deg, #ff7979 0%, #f66d7f 100%);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.player-count {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.waiting-msg {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.success-msg {
+    color: #4ade80;
+    font-weight: 600;
+    font-size: 1.2em;
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* HTMX indicator */
+.htmx-indicator {
+    display: none;
+    color: #ffd700;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.htmx-request .htmx-indicator {
+    display: block;
+}
+
+.htmx-request button {
+    opacity: 0.6;
+    cursor: wait;
+}
